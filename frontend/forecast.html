@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InsightForge AI — Sales Forecast</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">IF</div>
+      <div class="brand-text">Insight<span>Forge</span></div>
+    </div>
+
+    <nav class="nav-links">
+      <div class="nav-eyebrow">Overview</div>
+      <a href="index.html" class="nav-link">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Dashboard
+      </a>
+
+      <div class="nav-eyebrow">Models</div>
+      <a href="churn.html" class="nav-link">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.6-7-10.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 7 4.5C19 16.4 12 21 12 21z"/></svg>
+        Churn Prediction
+        <span class="pulse-dot"></span>
+      </a>
+      <a href="forecast.html" class="nav-link">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l5-5 4 4 8-9"/><path d="M14 6h7v7"/></svg>
+        Sales Forecast
+        <span class="pulse-dot"></span>
+      </a>
+      <a href="segment.html" class="nav-link">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="6" r="2.2"/><circle cx="17" cy="17" r="2.6"/><circle cx="7" cy="17" r="2"/></svg>
+        Segmentation
+        <span class="pulse-dot"></span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      Enterprise ML Analytics<br>v1.0
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1>Sales Forecast</h1>
+        <p>Project future revenue — powered by Facebook Prophet</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:14px;">
+        <span class="top-chip"><span class="dot"></span>Model online</span>
+        <button class="theme-toggle" id="themeToggle"></button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <div id="errorZone"></div>
+
+      <!-- Justification banner — answers "what is this trained on?" -->
+      <div class="info-banner">
+        <div class="ib-icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+        </div>
+        <div class="ib-text">
+          <h4>What is this model trained on?</h4>
+          <p>This demo is pre-trained on monthly airline passenger volumes (1949–1960) to showcase trend and seasonality detection with Prophet. In a production deployment, this model would instead be retrained on the client's own historical sales data — uploaded once, then forecasted on demand.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 24px;">
+        <div class="section-title" style="margin-bottom: 18px;">Forecast settings</div>
+        <div style="display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap;">
+          <div style="flex:1; min-width:220px;">
+            <label style="font-size:13px; color:var(--text-dim); font-weight:500; display:block; margin-bottom:8px;">
+              Months to forecast
+            </label>
+            <input type="range" id="periodsSlider" min="1" max="24" value="12" style="width:100%; accent-color: var(--accent);">
+            <div style="display:flex; justify-content:space-between; margin-top:6px;">
+              <span style="font-size:12px; color:var(--text-faint);">1 month</span>
+              <span class="mono" id="periodsValue" style="font-weight:600; font-size:14px;">12 months</span>
+              <span style="font-size:12px; color:var(--text-faint);">24 months</span>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="forecastBtn">
+            <span id="forecastBtnText">Generate forecast</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="summaryZone"></div>
+      <div id="chartZone"></div>
+      <div id="resultsZone"></div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Toast host -->
+<div class="toast-host" id="toastHost"></div>
+
+<script src="js/theme.js"></script>
+<script src="js/ui-helpers.js"></script>
+<script src="js/forecast.js"></script>
+</body>
+</html>

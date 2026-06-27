@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InsightForge AI — Churn Prediction</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">IF</div>
+      <div class="brand-text">Insight<span>Forge</span></div>
+    </div>
+
+    <nav class="nav-links">
+      <div class="nav-eyebrow">Overview</div>
+      <a href="index.html" class="nav-link">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Dashboard
+      </a>
+
+      <div class="nav-eyebrow">Models</div>
+      <a href="churn.html" class="nav-link">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.6-7-10.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 7 4.5C19 16.4 12 21 12 21z"/></svg>
+        Churn Prediction
+        <span class="pulse-dot"></span>
+      </a>
+      <a href="forecast.html" class="nav-link">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l5-5 4 4 8-9"/><path d="M14 6h7v7"/></svg>
+        Sales Forecast
+        <span class="pulse-dot"></span>
+      </a>
+      <a href="segment.html" class="nav-link">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="6" r="2.2"/><circle cx="17" cy="17" r="2.6"/><circle cx="7" cy="17" r="2"/></svg>
+        Segmentation
+        <span class="pulse-dot"></span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      Enterprise ML Analytics<br>v1.0
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1>Churn Prediction</h1>
+        <p>Upload customer data to identify churn risk — powered by XGBoost + SHAP</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:14px;">
+        <span class="top-chip"><span class="dot"></span>Model online</span>
+        <button class="theme-toggle" id="themeToggle"></button>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <div id="errorZone"></div>
+
+      <!-- Upload zone -->
+      <div class="card" style="margin-bottom: 24px;">
+        <div class="dropzone" id="dropzone">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4M12 4l-4 4M12 4l4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          <h3>Drop your CSV here, or click to browse</h3>
+          <p>Customer data with tenure, charges, contract type, etc.</p>
+          <input type="file" id="fileInput" accept=".csv">
+          <div id="fileChipZone"></div>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-top:14px; padding-top:14px; border-top:1px solid var(--border); flex-wrap:wrap; gap:10px;">
+          <p style="font-size:13px; color:var(--text-dim);">
+            Don't have a file ready? This model expects telecom customer data.
+          </p>
+          <a href="http://127.0.0.1:8000/api/sample-data" class="btn btn-ghost" style="font-size:13px; padding:8px 14px;" download>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            Download sample CSV
+          </a>
+        </div>
+
+        <div style="display:flex; gap:12px; margin-top:18px;">
+          <button class="btn btn-primary" id="predictBtn" disabled>
+            <span id="predictBtnText">Run prediction</span>
+          </button>
+          <button class="btn btn-ghost" id="resetBtn" style="display:none;">Upload another file</button>
+        </div>
+      </div>
+
+      <!-- Summary stats -->
+      <div id="summaryZone"></div>
+
+      <!-- Results table -->
+      <div id="resultsZone"></div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Modal host -->
+<div class="overlay" id="overlay">
+  <div id="modalHost"></div>
+</div>
+
+<!-- Toast host -->
+<div class="toast-host" id="toastHost"></div>
+
+<script src="js/theme.js"></script>
+<script src="js/ui-helpers.js"></script>
+<script src="js/churn.js"></script>
+</body>
+</html>

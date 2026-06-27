@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InsightForge AI — Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">IF</div>
+      <div class="brand-text">Insight<span>Forge</span></div>
+    </div>
+
+    <nav class="nav-links">
+      <div class="nav-eyebrow">Overview</div>
+      <a href="index.html" class="nav-link">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Dashboard
+      </a>
+
+      <div class="nav-eyebrow">Models</div>
+      <a href="churn.html" class="nav-link">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.6-7-10.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 7 4.5C19 16.4 12 21 12 21z"/></svg>
+        Churn Prediction
+        <span class="pulse-dot"></span>
+      </a>
+      <a href="forecast.html" class="nav-link">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l5-5 4 4 8-9"/><path d="M14 6h7v7"/></svg>
+        Sales Forecast
+        <span class="pulse-dot"></span>
+      </a>
+      <a href="segment.html" class="nav-link">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="6" r="2.2"/><circle cx="17" cy="17" r="2.6"/><circle cx="7" cy="17" r="2"/></svg>
+        Segmentation
+        <span class="pulse-dot"></span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      Enterprise ML Analytics<br>v1.0
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1>Dashboard</h1>
+        <p>Real-time status of your prediction models</p>
+      </div>
+      <button class="theme-toggle" id="themeToggle"></button>
+    </header>
+
+    <main class="content">
+
+      <div id="healthBanner"></div>
+
+      <div class="card-grid grid-3" style="margin-bottom: 28px;">
+        <div class="stat-card fade-in stagger-1">
+          <div class="label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.6-7-10.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 7 4.5C19 16.4 12 21 12 21z"/></svg>
+            Churn Model
+          </div>
+          <div class="value mono skeleton" id="churnStatus">Loading</div>
+          <div class="delta" id="churnDelta">
+            <span class="status-ring" id="churnRing"><span class="ring-pulse"></span><span class="ring-core"></span></span>
+            <span style="margin-left:6px;">Checking connection…</span>
+          </div>
+        </div>
+
+        <div class="stat-card fade-in stagger-2">
+          <div class="label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l5-5 4 4 8-9"/></svg>
+            Forecast Model
+          </div>
+          <div class="value mono skeleton" id="forecastStatus">Loading</div>
+          <div class="delta" id="forecastDelta">
+            <span class="status-ring" id="forecastRing"><span class="ring-pulse"></span><span class="ring-core"></span></span>
+            <span style="margin-left:6px;">Checking connection…</span>
+          </div>
+        </div>
+
+        <div class="stat-card fade-in stagger-3">
+          <div class="label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="6" r="2.2"/></svg>
+            Segmentation Model
+          </div>
+          <div class="value mono skeleton" id="segmentStatus">Loading</div>
+          <div class="delta" id="segmentDelta">
+            <span class="status-ring" id="segmentRing"><span class="ring-pulse"></span><span class="ring-core"></span></span>
+            <span style="margin-left:6px;">Checking connection…</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">
+        Quick actions
+        <span class="tag">3 models available</span>
+      </div>
+
+      <div class="card-grid grid-3" style="margin-bottom: 32px;">
+        <a href="churn.html" class="action-card fade-in stagger-4">
+          <div class="arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </div>
+          <div class="icon-box" style="width:38px;height:38px;border-radius:10px;background:var(--danger-dim);display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2"><path d="M12 21s-7-4.6-7-10.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 7 4.5C19 16.4 12 21 12 21z"/></svg>
+          </div>
+          <h3 style="font-size:15px;font-weight:600;margin-bottom:6px;">Predict customer churn</h3>
+          <p style="font-size:13px;color:var(--text-dim);line-height:1.5;">Upload customer data to identify who's likely to leave, with reasons explained.</p>
+        </a>
+
+        <a href="forecast.html" class="action-card fade-in stagger-5">
+          <div class="arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </div>
+          <div class="icon-box" style="width:38px;height:38px;border-radius:10px;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M3 17l5-5 4 4 8-9"/><path d="M14 6h7v7"/></svg>
+          </div>
+          <h3 style="font-size:15px;font-weight:600;margin-bottom:6px;">Forecast future sales</h3>
+          <p style="font-size:13px;color:var(--text-dim);line-height:1.5;">Project revenue for the next 1–24 months based on historical trends.</p>
+        </a>
+
+        <a href="segment.html" class="action-card fade-in stagger-6">
+          <div class="arrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </div>
+          <div class="icon-box" style="width:38px;height:38px;border-radius:10px;background:var(--success-dim);display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="6" r="2.2"/><circle cx="17" cy="17" r="2.6"/></svg>
+          </div>
+          <h3 style="font-size:15px;font-weight:600;margin-bottom:6px;">Segment your customers</h3>
+          <p style="font-size:13px;color:var(--text-dim);line-height:1.5;">Group customers into Champions, At Risk, New, and VIP Loyal segments.</p>
+        </a>
+      </div>
+
+      <!-- System info strip -->
+      <div class="card fade-in stagger-6" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div style="width:36px;height:36px;border-radius:10px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--text-dim)" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+          </div>
+          <div>
+            <div style="font-size:13.5px; font-weight:600;">API endpoint</div>
+            <div class="mono" style="font-size:12px; color:var(--text-dim);" id="apiEndpointText">http://127.0.0.1:8000/api</div>
+          </div>
+        </div>
+        <div class="live-tag">
+          <span class="status-ring" id="overallRing"><span class="ring-pulse"></span><span class="ring-core"></span></span>
+          <span id="overallText" style="margin-left:4px;">Checking system…</span>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="js/theme.js"></script>
+<script>
+function animateCount(el, finalText) {
+  el.classList.remove('skeleton');
+  el.style.opacity = 0;
+  setTimeout(() => {
+    el.textContent = finalText;
+    el.style.transition = 'opacity 0.3s ease';
+    el.style.opacity = 1;
+  }, 120);
+}
+
+function setRing(id, online) {
+  const ring = document.getElementById(id);
+  if (!ring) return;
+  ring.classList.toggle('offline', !online);
+}
+
+async function checkHealth() {
+  try {
+    const res = await fetch(`${API_BASE}/health`);
+    const data = await res.json();
+
+    const churnOk    = data.models.churn_model === 'loaded';
+    const segmentOk   = data.models.segmentation_model === 'loaded';
+    const forecastOk  = !!data.models.forecast_model;
+
+    setStatus('churn', churnOk, 'Ready for predictions');
+    setStatus('forecast', forecastOk, 'Ready for predictions');
+    setStatus('segment', segmentOk, 'Ready for predictions');
+
+    const allOk = churnOk && segmentOk && forecastOk;
+    setRing('overallRing', allOk);
+    document.getElementById('overallText').textContent = allOk
+      ? 'All systems operational'
+      : 'Some models unavailable';
+
+  } catch (err) {
+    document.getElementById('healthBanner').innerHTML = `
+      <div class="error-banner fade-in">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+        Can't reach the backend at ${API_BASE}. Make sure the FastAPI server is running.
+      </div>`;
+
+    ['churn', 'forecast', 'segment'].forEach(m => {
+      animateCount(document.getElementById(`${m}Status`), 'Offline');
+      document.getElementById(`${m}Delta`).innerHTML = `
+        <span class="status-ring offline"><span class="ring-pulse"></span><span class="ring-core"></span></span>
+        <span style="margin-left:6px;">No connection</span>`;
+    });
+
+    setRing('overallRing', false);
+    document.getElementById('overallText').textContent = 'Backend unreachable';
+  }
+}
+
+function setStatus(id, isOnline, onlineText) {
+  const statusEl = document.getElementById(`${id}Status`);
+  const deltaEl  = document.getElementById(`${id}Delta`);
+
+  animateCount(statusEl, isOnline ? 'Online' : 'Offline');
+  setRing(`${id}Ring`, isOnline);
+
+  deltaEl.innerHTML = `
+    <span class="status-ring ${isOnline ? '' : 'offline'}"><span class="ring-pulse"></span><span class="ring-core"></span></span>
+    <span style="margin-left:6px; color:${isOnline ? 'var(--success)' : 'var(--danger)'};">${isOnline ? onlineText : 'Model failed to load'}</span>`;
+}
+
+checkHealth();
+setInterval(checkHealth, 15000); // re-check every 15s, feels "live"
+</script>
+</body>
+</html>
